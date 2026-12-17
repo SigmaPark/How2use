@@ -132,7 +132,7 @@ H2U_ASSERT(result == 2);
 ## Block Guard
 ```cpp
 {  
-	h2u::md_block_guard mbg;  
+	h2u::Md_block_guard mbg;  
   
 	h2u::mdo   
 	<<	L"Until \"mbg\" is alive(before its destructor is excuted), "  
@@ -147,7 +147,7 @@ Until "mbg" is alive(before its destructor is excuted), all contents are in box 
 ## HTML Guard
 ```cpp
 {  
-	h2u::html_block_guard hbg(L"center strong blockquote");  
+	h2u::Html_block_guard hbg(L"center strong blockquote");  
 		  
 	h2u::mdo   
 	<<	L"Until \"hbg\" is alive, "  

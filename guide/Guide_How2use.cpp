@@ -232,6 +232,7 @@ static void Specimen_and_State(){
 	<< h2u::newl;
 
 	{
+		// NOLINTBEGIN(bugprone-use-after-move)
 		BEGIN_CODE_BLOCK(specimen_move_ex)
 		h2u::Specimen s1(100);
 
@@ -253,6 +254,7 @@ static void Specimen_and_State(){
 		);
 
 		END_CODE_BLOCK_AND_LOAD(specimen_move_ex)
+		// NOLINTEND(bugprone-use-after-move)
 	}
 
 	h2u::mdo << h2u::empty_line;
@@ -365,7 +367,7 @@ static void External_Resources(){
 	<< h2u::newl;
 
 	{
-		h2u::md_block_guard mbg;
+		h2u::Md_block_guard mbg;
 
 		BEGIN_CODE_BLOCK(descrip_file_ex)
 		h2u::mdo << h2u::Load_description_file(L"YOLO.txt");
@@ -382,7 +384,7 @@ static void External_Resources(){
 
 	BEGIN_CODE_BLOCK(img_ex)
 	{
-		h2u::html_block_guard hbg(L"center");
+		h2u::Html_block_guard hbg(L"center");
 
 		h2u::mdo << h2u::Load_image(L"sample_image.jpg", 720);
 	}
@@ -406,7 +408,7 @@ static void Guards(){
 
 	BEGIN_CODE_BLOCK(md_guard_ex)
 	{
-		h2u::md_block_guard mbg;
+		h2u::Md_block_guard mbg;
 
 		h2u::mdo
 		<< L"Until \"mbg\" is alive(before its destructor is excuted), "
@@ -423,7 +425,7 @@ static void Guards(){
 
 	BEGIN_CODE_BLOCK(html_guard_ex)
 	{
-		h2u::html_block_guard hbg(L"center strong blockquote");
+		h2u::Html_block_guard hbg(L"center strong blockquote");
 
 		h2u::mdo
 		<< L"Until \"hbg\" is alive, "

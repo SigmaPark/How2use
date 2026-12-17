@@ -14,11 +14,11 @@ using std::size_t;
 using std::wstring;
 using dir_t = wstring;
 
-auto operator ""_mdo(wchar_t const *str, size_t)->h2u::_tabless_description{
+auto operator ""_mdo(wchar_t const *str, size_t)->h2u::_Tabless_description{
 	return wstring(str);
 }
 
-auto operator ""_code(wchar_t const *str, size_t)->h2u::_code_description{
+auto operator ""_code(wchar_t const *str, size_t)->h2u::_Code_description{
 	return wstring(str);
 }
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
@@ -354,15 +354,15 @@ h2u::_MD_Stream_Guard::~_MD_Stream_Guard(){
 }
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
-h2u::md_guard::md_guard(wstring begin) : md_guard(begin, begin){}
-h2u::md_guard::md_guard(wstring begin, wstring end) : _end(end){ mdo << begin; }
-h2u::md_guard::~md_guard(){ mdo << _end; }
+h2u::Md_guard::Md_guard(wstring begin) : Md_guard(begin, begin){}
+h2u::Md_guard::Md_guard(wstring begin, wstring end) : _end(end){ mdo << begin; }
+h2u::Md_guard::~Md_guard(){ mdo << _end; }
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
-h2u::md_block_guard::md_block_guard(wstring s) : md_guard( wstring(L"```") + s + L"\n", L"```\n" ){}
+h2u::Md_block_guard::Md_block_guard(wstring s) : Md_guard( wstring(L"```") + s + L"\n", L"```\n" ){}
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
-h2u::html_block_guard::html_block_guard(wstring const &tags){
+h2u::Html_block_guard::Html_block_guard(wstring const &tags){
 	std::queue<wstring> q;
 
 	for(auto itr1 = tags.cbegin(), itr2 = itr1; ; ++itr2){
@@ -384,9 +384,9 @@ h2u::html_block_guard::html_block_guard(wstring const &tags){
 	}
 }
 
-h2u::html_block_guard::~html_block_guard(){ mdo << _end; }
+h2u::Html_block_guard::~Html_block_guard(){ mdo << _end; }
 
-auto h2u::html_block_guard::_Bracket(wstring const &s)->wstring{
+auto h2u::Html_block_guard::_Bracket(wstring const &s)->wstring{
 	return wstring{ L'<' } + s + L'>';
 }
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
@@ -404,10 +404,10 @@ static auto _file_exists(dir_t const &filepath)->bool{
 }
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
-h2u::_tabless_description::_tabless_description(wstring &&s)
+h2u::_Tabless_description::_Tabless_description(wstring &&s)
 : _str(  _Tabless_string( std::move(s) )  ){}
 
-auto h2u::_tabless_description::_Tabless_string(wstring &&str)->wstring{
+auto h2u::_Tabless_description::_Tabless_string(wstring &&str)->wstring{
 	std::queue<wstring> qs;
 	size_t total_str_len = 0;
 
@@ -450,7 +450,7 @@ auto h2u::_tabless_description::_Tabless_string(wstring &&str)->wstring{
 }
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
-h2u::_code_description::_code_description(wstring &&s) : _str( _Code_writing(s) ){}
+h2u::_Code_description::_Code_description(wstring &&s) : _str( _Code_writing(s) ){}
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
 auto h2u::HTML_tag(wstring const &contents, wstring const &tag)->wstring{

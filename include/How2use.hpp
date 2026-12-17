@@ -264,12 +264,12 @@ namespace h2u{
 	auto Load_description_file(std::wstring const &filename) noexcept(false)->std::wstring;
 	auto Load_code_block(std::wstring const code_block_tag) noexcept(false)->std::wstring;
 
-	class md_guard;
-	class html_block_guard;
-	class md_block_guard;
+	class Md_guard;
+	class Html_block_guard;
+	class Md_block_guard;
 
-	class _tabless_description;
-	class _code_description;
+	class _Tabless_description;
+	class _Code_description;
 
 	class _MD_Stream;
 
@@ -277,8 +277,8 @@ namespace h2u{
 		class T, class _T = std::remove_cv_t< std::remove_reference_t<T> >,
 		int
 		= (
-			std::is_same<_T, _tabless_description>::value
-			|| std::is_same<_T, _code_description>::value
+			std::is_same<_T, _Tabless_description>::value
+			|| std::is_same<_T, _Code_description>::value
 		)
 		? 1
 		: (
@@ -301,13 +301,13 @@ namespace h2u{
 	auto _Wcs_to_Mbs(std::wstring const &wcs)->std::string;
 }
 
-auto operator ""_code(wchar_t const *str, size_t)->h2u::_code_description;
-auto operator ""_mdo(wchar_t const *str, size_t)->h2u::_tabless_description;
+auto operator ""_code(wchar_t const *str, size_t)->h2u::_Code_description;
+auto operator ""_mdo(wchar_t const *str, size_t)->h2u::_Tabless_description;
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
-class h2u::_tabless_description{
+class h2u::_Tabless_description{
 public:
-	_tabless_description(std::wstring &&s);
+	_Tabless_description(std::wstring &&s);
 
 private:
 	template<class T, class _T, int>
@@ -319,9 +319,9 @@ private:
 };
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
-class h2u::_code_description{
+class h2u::_Code_description{
 public:
-	_code_description(std::wstring &&s);
+	_Code_description(std::wstring &&s);
 
 private:
 	template<class T, class _T, int>
@@ -443,27 +443,27 @@ public:
 };
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
-class h2u::md_guard{
+class h2u::Md_guard{
 public:
-	md_guard(std::wstring begin);
-	md_guard(std::wstring begin, std::wstring end);
-	~md_guard();
+	Md_guard(std::wstring begin);
+	Md_guard(std::wstring begin, std::wstring end);
+	~Md_guard();
 
 private:
 	std::wstring _end;
 };
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
-class h2u::md_block_guard
-: public md_guard{
+class h2u::Md_block_guard
+: public Md_guard{
 public:
-	md_block_guard(std::wstring s = L"");
+	Md_block_guard(std::wstring s = L"");
 };
 
-class h2u::html_block_guard{
+class h2u::Html_block_guard{
 public:
-	html_block_guard(std::wstring const &tags);
-	~html_block_guard();
+	Html_block_guard(std::wstring const &tags);
+	~Html_block_guard();
 
 private:
 	std::wstring _end = {};
